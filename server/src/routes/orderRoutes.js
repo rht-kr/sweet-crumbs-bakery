@@ -1,0 +1,11 @@
+import express from 'express';
+import Razorpay from 'razorpay';
+import crypto from 'crypto';
+import {Order} from '../models/Order.js';
+import {calculateItems} from '../data/products.js';
+const router=express.Router();
+const razorpay=new Razorpay({key_id:process.env.RAZORPAY_KEY_ID,key_secret:process.env.RAZORPAY_KEY_SECRET});
+router.post('/create',async(req,res)=>{try{const{customer,items}=req.body;if(!customer?.name||!customer?.phone||!customer?.address||!customer?.city||!customer?.pincode)return res.status(400).json({message:'Complete delivery details are required.'});if(!Array.isArray(items)||!items.length)return res.status(400).json({message:'Cart is empty.'});const safeItems=calculateItems(items);const subtotal=safeItems.reduce((s,i)=>s+i.lineTotal,0);const delivery=subtotal>=999?0:49;const total=subtotal+delivery;const dbOrder=await Order.create({customer,items:safeItems,subtotal,delivery,total});const rpOrder=await razorpay.orders.create({amount:total*100,currency:'INR',receipt:`SC-${dbOrder._id.toString().slice(-10)}`});dbOrder.razorpayOrderId=rpOrder.id;await dbOrder.save();res.status(201).json({orderId:dbOrder._id,razorpayOrderId:rpOrder.id,amount:total*100,currency:'INR',keyId:process.env.RAZORPAY_KEY_ID});}catch(e){console.error(e);res.status(500).json({message:'Could not create payment order.'});}});
+router.post('/verify',async(req,res)=>{try{const{orderId,razorpay_order_id,razorpay_payment_id,razorpay_signature}=req.body;const order=await Order.findById(orderId);if(!order||order.razorpayOrderId!==razorpay_order_id)return res.status(400).json({message:'Order mismatch.'});const body=`${razorpay_order_id}|${razorpay_payment_id}`;const expected=crypto.createHmac('sha256',process.env.RAZORPAY_KEY_SECRET).update(body).digest('hex');if(expected!==razorpay_signature)return res.status(400).json({message:'Payment signature verification failed.'});order.status='paid';order.razorpayPaymentId=razorpay_payment_id;order.paymentSignature=razorpay_signature;await order.save();res.json({success:true,orderId:order._id,status:order.status});}catch(e){console.error(e);res.status(500).json({message:'Could not verify payment.'});}});
+router.get('/:id',async(req,res)=>{const order=await Order.findById(req.params.id).lean();if(!order)return res.status(404).json({message:'Order not found.'});res.json(order);});
+export default router;

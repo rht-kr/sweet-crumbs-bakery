@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const itemSchema=new mongoose.Schema({productId:Number,name:String,category:String,price:Number,qty:Number,lineTotal:Number},{_id:false});
+const orderSchema=new mongoose.Schema({customer:{name:{type:String,required:true,trim:true},phone:{type:String,required:true,trim:true},address:{type:String,required:true,trim:true},city:{type:String,required:true,trim:true},pincode:{type:String,required:true,trim:true}},items:{type:[itemSchema],required:true},subtotal:{type:Number,required:true},delivery:{type:Number,required:true},total:{type:Number,required:true},currency:{type:String,default:'INR'},status:{type:String,enum:['pending','paid','failed','cancelled'],default:'pending'},razorpayOrderId:String,razorpayPaymentId:String,paymentSignature:String},{timestamps:true});
+export const Order=mongoose.model('Order',orderSchema);

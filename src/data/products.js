@@ -1,0 +1,16 @@
+export const products = [
+  { id: 1, name: 'Belgian Chocolate Cake', category: 'Cakes', price: 599, emoji: '🍫', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85', description: 'Rich chocolate sponge, silky ganache and chocolate curls.' },
+  { id: 2, name: 'Strawberry Dream Cake', category: 'Cakes', price: 699, emoji: '🍓', image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85', description: 'Soft vanilla sponge layered with strawberry cream.' },
+  { id: 3, name: 'Butter Croissant', category: 'Pastries', price: 149, emoji: '🥐', image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85', description: 'Golden, flaky layers baked fresh every morning.' },
+  { id: 4, name: 'Cinnamon Roll', category: 'Pastries', price: 129, emoji: '🍥', image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=85', description: 'Warm cinnamon swirl finished with vanilla glaze.' },
+  { id: 5, name: 'Chocolate Chip Cookies', category: 'Cookies', price: 199, emoji: '🍪', image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=85', description: 'Buttery cookies loaded with dark chocolate chips.' },
+  { id: 6, name: 'Classic Cupcake', category: 'Cupcakes', price: 129, emoji: '🧁', image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=85', description: 'Vanilla cupcake with a cloud of sweet buttercream.' },
+  { id: 7, name: 'Garlic Herb Bread', category: 'Breads', price: 179, emoji: '🍞', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85', description: 'Soft artisan loaf with roasted garlic and herbs.' },
+  { id: 8, name: 'French Baguette', category: 'Breads', price: 149, emoji: '🥖', image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=800&q=85', description: 'Crispy crust and airy center, perfect with butter.' },
+  { id: 9, name: 'Red Velvet Cake', category: 'Cakes', price: 749, emoji: '❤️', image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=85', description: 'Velvety cocoa cake with classic cream cheese frosting.' },
+  { id: 10, name: 'Blueberry Danish', category: 'Pastries', price: 169, emoji: '🫐', image: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=800&q=85', description: 'Flaky pastry filled with blueberry and cream cheese.' },
+  { id: 11, name: 'Macaron Box', category: 'Cookies', price: 349, emoji: '🌈', image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=85', description: 'A colorful box of delicate almond meringue macarons.' },
+  { id: 12, name: 'Salted Caramel Tart', category: 'Cakes', price: 399, emoji: '🍮', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85', description: 'Buttery tart shell with caramel and a pinch of sea salt.' }
+];
+
+export const categories = ['All', 'Cakes', 'Pastries', 'Breads', 'Cookies', 'Cupcakes'];
