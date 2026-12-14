@@ -42,3 +42,4 @@ Deploy the frontend and backend separately. Set:
 - backend MongoDB, Razorpay, and JWT secrets in the host's environment variables
 
 Never commit `.env` files, MSG91 credentials, or Razorpay secrets.
+# sweet-crumbs-bakery
